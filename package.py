@@ -15,9 +15,12 @@ with scope("config") as c:
 
 requires = [
     "imath",
+    "zlib",
 ]
 
-private_build_requires = []
+private_build_requires = [
+    "visual_studio",
+]
 
 variants = []
 
@@ -32,8 +35,9 @@ def commands():
     env.OPENEXR_INCLUDE_DIR = "{root}/include"
 
     env.PATH.append("{root}/bin")
-    env.LD_LIBRARY_PATH.append("{root}/lib64")
-    env.PKG_CONFIG_PATH.append("{root}/lib64/pkgconfig")
+    env.LD_LIBRARY_PATH.append("{root}/bin")
+    env.LIB.append("{root}/lib")
+    env.PKG_CONFIG_PATH.append("{root}/lib/pkgconfig")
 
 
 uuid = "repository.openexr"
